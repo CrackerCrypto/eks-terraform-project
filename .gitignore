@@ -1,0 +1,33 @@
+# Terraform directories
+**/.terraform/*
+.terraform/
+
+# Terragrunt cache directories
+**/.terragrunt-cache/*
+./terragrunt-cache/
+
+# State files
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Terraform lock file
+.terraform.lock.hcl
+**/.terraform.lock.hcl
+
+# tfplan directories
+**/tfplan/
+*.tfplan
+
+# IDE
+*.idea/
+**/.idea/
+
+base-task-definition.json
+scaling-global-auth-plan.txt
+#environment/qa/microservices/repo_engine/lawselection
+
+#environment/prod/
+
+INTERVIEW-ANSWERS.md
+INTERVIEW-QUESTIONS.md

@@ -1,0 +1,17 @@
+variable "cluster_name" {
+  type = string
+}
+variable "endpoint_public_access" {
+  type = bool
+}
+
+variable "access_cidrs" {
+  type = list(string)
+}
+
+variable "vpc_id" {
+  type = string
+}
+variable "private_subnets" {
+  type = list(string)
+}
