@@ -99,4 +99,4 @@ module "karpenter" {
 #############################
 # Karpenter Helm Chart manifest
 #############################
-
+# Upto implementing Karpenter using Helm Chart
