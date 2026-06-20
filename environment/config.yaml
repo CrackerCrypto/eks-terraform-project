@@ -15,7 +15,7 @@ vpc:
     - "172.18.9.0/24"
   create_database_subnet_group: true
   create_database_subnet_route_table: true
-  enable_nat_gateway: false
+  enable_nat_gateway: true
   single_nat_gateway: true
   enable_vpn_gateway: true
   enable_dns_hostnames: true
@@ -24,4 +24,4 @@ vpc:
 eks:
   cluster_name: "lexplosion-eks-cluster"
   access_cidrs:
-    - ""
+    - "115.187.33.116/32"
