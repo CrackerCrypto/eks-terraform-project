@@ -118,7 +118,8 @@ resource "helm_release" "karpenter" {
 
   depends_on = [
     module.eks,
-    module.karpenter
+    module.karpenter,
+    helm_release.alb_controller
   ]
 
   values = [

@@ -25,3 +25,6 @@ eks:
   cluster_name: "lexplosion-eks-cluster"
   access_cidrs:
     - "115.187.33.116/32"
+  # TODO: replace with the real hostname and ACM certificate ARN before relying on this
+  argocd_hostname: "argocd.example.in"
+  argocd_certificate_arn: "arn:aws:acm:ap-south-1:000000000000:certificate/000000000-0000-0000-0000-000000000000"

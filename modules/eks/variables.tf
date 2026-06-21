@@ -15,3 +15,10 @@ variable "vpc_id" {
 variable "private_subnets" {
   type = list(string)
 }
+
+variable "argocd_hostname" {
+  type = string
+}
+variable "argocd_certificate_arn" {
+  type = string
+}

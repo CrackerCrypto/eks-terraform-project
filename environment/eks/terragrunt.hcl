@@ -61,4 +61,7 @@ inputs = {
 
   vpc_id = dependency.vpc.outputs.id
   private_subnets = dependency.vpc.outputs.private_subnets
+
+  argocd_hostname = local.config.eks.argocd_hostname
+  argocd_certificate_arn = local.config.eks.argocd_certificate_arn
 }

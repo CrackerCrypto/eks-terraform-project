@@ -1,0 +1,5 @@
+aws eks update-kubeconfig --region ap-south-1 --name lexplosion-eks-cluster
+
+kubectl get secret -n argocd
+
+kubectl describe secret argocd-initial-admin-secret -n argocd
