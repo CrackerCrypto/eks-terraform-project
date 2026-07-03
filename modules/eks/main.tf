@@ -1,3 +1,9 @@
+locals {
+  tags = {
+    Project = var.cluster_name
+  }
+}
+
 data "aws_ecrpublic_authorization_token" "token" {
   region = "us-east-1"
 }
@@ -82,6 +88,18 @@ module "eks" {
   node_security_group_tags = {
     "karpenter.sh/discovery" = "${var.cluster_name}"
   }
+
+  access_entries = {
+    karpenter_node_prod = {
+      principal_arn = aws_iam_role.karpenter_node_prod.arn
+      type = "EC2_LINUX"
+    }
+
+    karpenter_node_qa = {
+      principal_arn = aws_iam_role.karpenter_node_qa.arn
+      type = "EC2_LINUX"
+    }
+  }
 }
 
 ############# Adding Karpenter Operator ########################
@@ -106,37 +124,37 @@ module "karpenter" {
 # Karpenter Helm Chart manifest
 #############################
 # Upto implementing Karpenter using Helm Chart
-resource "helm_release" "karpenter" {
-  namespace = "kube-system"
-  name = "karpenter"
-  repository = "oci://public.ecr.aws/karpenter"
-  repository_username = data.aws_ecrpublic_authorization_token.token.user_name
-  repository_password = data.aws_ecrpublic_authorization_token.token.password
-  chart = "karpenter"
-  version = "1.13.0"
-  wait = false
+# resource "helm_release" "karpenter" {
+#   namespace = "kube-system"
+#   name = "karpenter"
+#   repository = "oci://public.ecr.aws/karpenter"
+#   repository_username = data.aws_ecrpublic_authorization_token.token.user_name
+#   repository_password = data.aws_ecrpublic_authorization_token.token.password
+#   chart = "karpenter"
+#   version = "1.13.0"
+#   wait = false
 
-  depends_on = [
-    module.eks,
-    module.karpenter,
-    helm_release.alb_controller
-  ]
+#   depends_on = [
+#     module.eks,
+#     module.karpenter,
+#     helm_release.alb_controller
+#   ]
 
-  values = [
-    <<-EOT
-    nodeSelector:
-      karpenter.sh/controller: 'true'
-    dnsPolicy: Default
-    settings:
-      clusterName: ${module.eks.cluster_name}
-      clusterEndpoint: ${module.eks.cluster_endpoint}
-      interruptionQueue: ${module.karpenter.queue_name}
-    webhook:
-      enabled: false
-    tolerations:
-      - key: CriticalAddonsOnly
-        value: "true"
-        effect: NoSchedule
-    EOT
-  ]
-}
+#   values = [
+#     <<-EOT
+#     nodeSelector:
+#       karpenter.sh/controller: 'true'
+#     dnsPolicy: Default
+#     settings:
+#       clusterName: ${module.eks.cluster_name}
+#       clusterEndpoint: ${module.eks.cluster_endpoint}
+#       interruptionQueue: ${module.karpenter.queue_name}
+#     webhook:
+#       enabled: false
+#     tolerations:
+#       - key: CriticalAddonsOnly
+#         value: "true"
+#         effect: NoSchedule
+#     EOT
+#   ]
+# }

@@ -64,4 +64,7 @@ inputs = {
 
   argocd_hostname = local.config.eks.argocd_hostname
   argocd_certificate_arn = local.config.eks.argocd_certificate_arn
+
+  qa_role = local.config.eks.iam_roles.qa
+  prod_role = local.config.eks.iam_roles.prod
 }

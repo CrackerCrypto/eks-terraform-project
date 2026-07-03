@@ -1,3 +1,19 @@
+module "flow_log" {
+  source = "terraform-aws-modules/vpc/aws//modules/flow-log"
+  
+  name = "${var.vpc_name}-flow-log"
+  vpc_id = module.vpc.vpc_id
+
+  log_destination_type = "s3"
+  log_destination = "arn:aws:s3:::${var.flow_logs_s3_bucket}"
+
+  destination_options = {
+    file_format = "parquet"
+    hive_compatible_partitions = true
+    per_hour_partition = true
+  }
+}
+
 module "vpc" {
   source = "terraform-aws-modules/vpc/aws"
   version = "6.6.0"

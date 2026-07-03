@@ -22,3 +22,11 @@ variable "argocd_hostname" {
 variable "argocd_certificate_arn" {
   type = string
 }
+
+variable "qa_role" {
+  type = string
+}
+
+variable "prod_role" {
+  type = string
+}

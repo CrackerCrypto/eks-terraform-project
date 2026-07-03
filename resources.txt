@@ -1,0 +1,149 @@
+==============================
+ environment/vpc  |  27 resources
+==============================
+
+  # module.flow_log.aws_flow_log.this[0] will be created
+  # module.vpc.aws_db_subnet_group.database[0] will be created
+  # module.vpc.aws_default_network_acl.this[0] will be created
+  # module.vpc.aws_default_route_table.default[0] will be created
+  # module.vpc.aws_default_security_group.this[0] will be created
+  # module.vpc.aws_eip.nat[0] will be created
+  # module.vpc.aws_internet_gateway.this[0] will be created
+  # module.vpc.aws_nat_gateway.this[0] will be created
+  # module.vpc.aws_route.private_nat_gateway[0] will be created
+  # module.vpc.aws_route.public_internet_gateway[0] will be created
+  # module.vpc.aws_route_table.database[0] will be created
+  # module.vpc.aws_route_table.private[0] will be created
+  # module.vpc.aws_route_table.public[0] will be created
+  # module.vpc.aws_route_table_association.database[0] will be created
+  # module.vpc.aws_route_table_association.database[1] will be created
+  # module.vpc.aws_route_table_association.private[0] will be created
+  # module.vpc.aws_route_table_association.private[1] will be created
+  # module.vpc.aws_route_table_association.public[0] will be created
+  # module.vpc.aws_route_table_association.public[1] will be created
+  # module.vpc.aws_subnet.database[0] will be created
+  # module.vpc.aws_subnet.database[1] will be created
+  # module.vpc.aws_subnet.private[0] will be created
+  # module.vpc.aws_subnet.private[1] will be created
+  # module.vpc.aws_subnet.public[0] will be created
+  # module.vpc.aws_subnet.public[1] will be created
+  # module.vpc.aws_vpc.this[0] will be created
+  # module.vpc.aws_vpn_gateway.this[0] will be created
+
+Plan: 27 to add, 0 to change, 0 to destroy.
+
+
+==============================
+ environment/eks  |  86 resources
+==============================
+
+--- IAM (Node Roles - prod/qa) ---
+  # aws_iam_instance_profile.karpenter_node_prod will be created
+  # aws_iam_instance_profile.karpenter_node_qa will be created
+  # aws_iam_role.karpenter_node_prod will be created
+  # aws_iam_role.karpenter_node_qa will be created
+  # aws_iam_role_policy.karpenter_controller_passrole will be created
+  # aws_iam_role_policy_attachment.karpenter_node_prod["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"] will be created
+  # aws_iam_role_policy_attachment.karpenter_node_prod["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"] will be created
+  # aws_iam_role_policy_attachment.karpenter_node_prod["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"] will be created
+  # aws_iam_role_policy_attachment.karpenter_node_prod["arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"] will be created
+  # aws_iam_role_policy_attachment.karpenter_node_qa["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"] will be created
+  # aws_iam_role_policy_attachment.karpenter_node_qa["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"] will be created
+  # aws_iam_role_policy_attachment.karpenter_node_qa["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"] will be created
+  # aws_iam_role_policy_attachment.karpenter_node_qa["arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"] will be created
+
+--- EKS Cluster ---
+  # module.eks.aws_cloudwatch_log_group.this[0] will be created
+  # module.eks.aws_eks_cluster.this[0] will be created
+  # module.eks.aws_iam_openid_connect_provider.oidc_provider[0] will be created
+  # module.eks.aws_iam_policy.cluster_encryption[0] will be created
+  # module.eks.aws_iam_role.this[0] will be created
+  # module.eks.aws_iam_role_policy_attachment.cluster_encryption[0] will be created
+  # module.eks.aws_iam_role_policy_attachment.this["AmazonEKSClusterPolicy"] will be created
+  # module.eks.time_sleep.this[0] will be created
+  # module.eks.module.kms.aws_kms_alias.this["cluster"] will be created
+  # module.eks.module.kms.aws_kms_key.this[0] will be created
+
+--- EKS Access Entries ---
+  # module.eks.aws_eks_access_entry.this["cluster_creator"] will be created
+  # module.eks.aws_eks_access_entry.this["karpenter_node_prod"] will be created
+  # module.eks.aws_eks_access_entry.this["karpenter_node_qa"] will be created
+  # module.eks.aws_eks_access_policy_association.this["cluster_creator_admin"] will be created
+
+--- EKS Addons ---
+  # module.eks.aws_eks_addon.before_compute["eks-pod-identity-agent"] will be created
+  # module.eks.aws_eks_addon.before_compute["kube-proxy"] will be created
+  # module.eks.aws_eks_addon.before_compute["vpc-cni"] will be created
+  # module.eks.aws_eks_addon.this["aws-ebs-csi-driver"] will be created
+  # module.eks.aws_eks_addon.this["coredns"] will be created
+
+--- Security Groups ---
+  # module.eks.aws_security_group.cluster[0] will be created
+  # module.eks.aws_security_group.node[0] will be created
+  # module.eks.aws_security_group_rule.cluster["ingress_nodes_443"] will be created
+  # module.eks.aws_security_group_rule.node["egress_all"] will be created
+  # module.eks.aws_security_group_rule.node["ingress_cluster_10251_webhook"] will be created
+  # module.eks.aws_security_group_rule.node["ingress_cluster_443"] will be created
+  # module.eks.aws_security_group_rule.node["ingress_cluster_4443_webhook"] will be created
+  # module.eks.aws_security_group_rule.node["ingress_cluster_6443_webhook"] will be created
+  # module.eks.aws_security_group_rule.node["ingress_cluster_8443_webhook"] will be created
+  # module.eks.aws_security_group_rule.node["ingress_cluster_9443_webhook"] will be created
+  # module.eks.aws_security_group_rule.node["ingress_cluster_kubelet"] will be created
+  # module.eks.aws_security_group_rule.node["ingress_nodes_ephemeral"] will be created
+  # module.eks.aws_security_group_rule.node["ingress_self_coredns_tcp"] will be created
+  # module.eks.aws_security_group_rule.node["ingress_self_coredns_udp"] will be created
+
+--- System Node Group ---
+  # module.eks.module.eks_managed_node_group["system"].aws_eks_node_group.this[0] will be created
+  # module.eks.module.eks_managed_node_group["system"].aws_iam_role.this[0] will be created
+  # module.eks.module.eks_managed_node_group["system"].aws_iam_role_policy_attachment.this["AmazonEC2ContainerRegistryReadOnly"] will be created
+  # module.eks.module.eks_managed_node_group["system"].aws_iam_role_policy_attachment.this["AmazonEKSWorkerNodePolicy"] will be created
+  # module.eks.module.eks_managed_node_group["system"].aws_iam_role_policy_attachment.this["AmazonEKS_CNI_Policy"] will be created
+  # module.eks.module.eks_managed_node_group["system"].aws_launch_template.this[0] will be created
+  # module.eks.module.eks_managed_node_group["system"].module.user_data.null_resource.validate_cluster_service_cidr will be created
+
+--- Karpenter Operator ---
+  # module.karpenter.aws_cloudwatch_event_rule.this["capacity_reservation_interruption"] will be created
+  # module.karpenter.aws_cloudwatch_event_rule.this["health_event"] will be created
+  # module.karpenter.aws_cloudwatch_event_rule.this["instance_rebalance"] will be created
+  # module.karpenter.aws_cloudwatch_event_rule.this["instance_state_change"] will be created
+  # module.karpenter.aws_cloudwatch_event_rule.this["spot_interrupt"] will be created
+  # module.karpenter.aws_cloudwatch_event_target.this["capacity_reservation_interruption"] will be created
+  # module.karpenter.aws_cloudwatch_event_target.this["health_event"] will be created
+  # module.karpenter.aws_cloudwatch_event_target.this["instance_rebalance"] will be created
+  # module.karpenter.aws_cloudwatch_event_target.this["instance_state_change"] will be created
+  # module.karpenter.aws_cloudwatch_event_target.this["spot_interrupt"] will be created
+  # module.karpenter.aws_eks_access_entry.node[0] will be created
+  # module.karpenter.aws_eks_pod_identity_association.karpenter[0] will be created
+  # module.karpenter.aws_iam_role.controller[0] will be created
+  # module.karpenter.aws_iam_role.node[0] will be created
+  # module.karpenter.aws_iam_role_policy.controller[0] will be created
+  # module.karpenter.aws_iam_role_policy_attachment.node["AmazonEC2ContainerRegistryPullOnly"] will be created
+  # module.karpenter.aws_iam_role_policy_attachment.node["AmazonEKSWorkerNodePolicy"] will be created
+  # module.karpenter.aws_iam_role_policy_attachment.node["AmazonEKS_CNI_Policy"] will be created
+  # module.karpenter.aws_iam_role_policy_attachment.node_additional["AmazonSSMManagedInstanceCore"] will be created
+  # module.karpenter.aws_sqs_queue.this[0] will be created
+  # module.karpenter.aws_sqs_queue_policy.this[0] will be created
+
+--- IRSA Roles ---
+  # module.ebs_csi_irsa.aws_iam_policy.this[0] will be created
+  # module.ebs_csi_irsa.aws_iam_role.this[0] will be created
+  # module.ebs_csi_irsa.aws_iam_role_policy_attachment.this[0] will be created
+  # module.load_balancer_controller_irsa.aws_iam_policy.this[0] will be created
+  # module.load_balancer_controller_irsa.aws_iam_role.this[0] will be created
+  # module.load_balancer_controller_irsa.aws_iam_role_policy_attachment.this[0] will be created
+  # module.vpc_cni_irsa.aws_iam_policy.this[0] will be created
+  # module.vpc_cni_irsa.aws_iam_role.this[0] will be created
+  # module.vpc_cni_irsa.aws_iam_role_policy_attachment.this[0] will be created
+
+--- Helm / Kubernetes ---
+  # helm_release.alb_controller will be created
+  # helm_release.argocd will be created
+  # kubernetes_namespace.argocd_namespace will be created
+
+Plan: 86 to add, 0 to change, 0 to destroy.
+
+
+==============================
+ TOTAL: 113 resources to add
+==============================

@@ -40,6 +40,7 @@ resource "helm_release" "argocd" {
           alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS":443}]'
           alb.ingress.kubernetes.io/certificate-arn: ${var.argocd_certificate_arn}
           alb.ingress.kubernetes.io/backend-protocol: HTTP
+          alb.ingress.kubernetes.io/inbound-cidrs: "${join(",", var.access_cidrs)}"
     EOT
   ]
 

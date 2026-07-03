@@ -30,4 +30,6 @@ inputs = {
 
   enable_dns_hostnames = local.config.vpc.enable_dns_hostnames
   enable_dns_support   = local.config.vpc.enable_dns_support
+
+  flow_logs_s3_bucket = local.config.vpc.flow_logs.bucket_name
 }

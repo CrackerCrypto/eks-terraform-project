@@ -23,11 +23,5 @@
 *.idea/
 **/.idea/
 
-base-task-definition.json
-scaling-global-auth-plan.txt
-#environment/qa/microservices/repo_engine/lawselection
 
-#environment/prod/
-
-INTERVIEW-ANSWERS.md
-INTERVIEW-QUESTIONS.md
+.claude/**

@@ -9,3 +9,7 @@ output "aws_lbc_role_arn" {
 output "argocd-helm-path" {
   value = resource.helm_release.argocd.values
 }
+
+output "karpenter_queue_name" {
+  value = module.karpenter.queue_name
+}
