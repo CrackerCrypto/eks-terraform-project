@@ -28,6 +28,7 @@ eks:
   access_cidrs:
     - "115.187.33.116/32"
     - "14.195.82.230/32"
+    - "122.160.187.12/32"
 
   iam_roles:
     qa: "KarpenterNodeRole-QA-lexplosion-eks-cluster"
@@ -36,3 +37,6 @@ eks:
   # TODO: replace with the real hostname and ACM certificate ARN before relying on this
   argocd_hostname: "argocd.lexplosion.in"
   argocd_certificate_arn: "arn:aws:acm:ap-south-1:602863412859:certificate/7d96d9ea-e19b-4a2c-ba6e-0317818ba7cc"
+
+  secrets:
+    name: external-secrets

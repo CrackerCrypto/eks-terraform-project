@@ -30,3 +30,7 @@ variable "qa_role" {
 variable "prod_role" {
   type = string
 }
+
+variable "external_secrets" {
+  type = string
+}

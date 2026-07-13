@@ -44,7 +44,8 @@ module "eks" {
     }
     vpc-cni = {
       before_compute = true
-      most_recent = true
+      # most_recent = true
+      addon_version = "v1.22.2-eksbuild.1"
       service_account_role_arn = module.vpc_cni_irsa.arn
     }
     eks-pod-identity-agent = {
@@ -54,6 +55,9 @@ module "eks" {
     aws-ebs-csi-driver = {
       most_recent = true
       service_account_role_arn = module.ebs_csi_irsa.arn
+    }
+    metrics-server = {
+      most_recent = true
     }
   }
 

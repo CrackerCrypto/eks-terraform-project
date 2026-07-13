@@ -67,4 +67,6 @@ inputs = {
 
   qa_role = local.config.eks.iam_roles.qa
   prod_role = local.config.eks.iam_roles.prod
+  
+  external_secrets = local.config.eks.secrets.name
 }

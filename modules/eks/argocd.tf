@@ -35,12 +35,14 @@ resource "helm_release" "argocd" {
         aws:
           serviceType: ClusterIP
         annotations:
+          alb.ingress.kubernetes.io/group.name: lexplosion-shared
           alb.ingress.kubernetes.io/scheme: internet-facing
           alb.ingress.kubernetes.io/target-type: ip
           alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS":443}]'
           alb.ingress.kubernetes.io/certificate-arn: ${var.argocd_certificate_arn}
           alb.ingress.kubernetes.io/backend-protocol: HTTP
-          alb.ingress.kubernetes.io/inbound-cidrs: "${join(",", var.access_cidrs)}"
+          alb.ingress.kubernetes.io/conditions.argocd-server: 
+            '[{"field":"source-ip","sourceIpConfig":{"values": ${jsonencode(var.access_cidrs)}}}]'
     EOT
   ]
 
